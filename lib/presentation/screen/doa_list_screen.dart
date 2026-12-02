@@ -1,0 +1,83 @@
+import 'package:bittaqwa_almer/data/doa_data.dart';
+import 'package:bittaqwa_almer/presentation/screen/doa_detail_screen.dart';
+import 'package:flutter/material.dart';
+
+ 
+class DoaListScreen extends StatelessWidget {
+  final String category;
+ 
+  const DoaListScreen({super.key, required this.category});
+ 
+  @override
+  Widget build(BuildContext context) {
+    final List<Map<String, String>> doaList = getDoaList(category);
+ 
+    return Scaffold(
+      backgroundColor: Colors.blue[50],
+      appBar: AppBar(
+        backgroundColor: Colors.orange,
+        title: Text(
+          category,
+          style: TextStyle(
+            color: Colors.black,
+            fontFamily: "PoppinsMedium",
+          ),
+        ),
+        leading: IconButton(
+          icon: Icon(
+            Icons.arrow_back_ios_new_outlined,
+            color: Colors.black,
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+      ),
+      body: ListView.builder(
+        itemCount: doaList.length,
+        itemBuilder: (context, index) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 12.0,
+            ),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(8),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.grey[200]!,
+                    blurRadius: 3.0,
+                    spreadRadius: 1.0,
+                  ),
+                ],
+              ),
+              child: ListTile(
+                leading: Image.asset(doaList[index]['image']!),
+                title: Text(
+                  doaList[index]['title']!,
+                  style: const TextStyle(fontFamily: "PoppinsMedium"),
+                ),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DetailDoaScreen(
+                        title: doaList[index]['title']!,
+                        arabicText: doaList[index]['arabicText']!,
+                        translation: doaList[index]['translation']!,
+                        reference: doaList[index]['reference']!,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
